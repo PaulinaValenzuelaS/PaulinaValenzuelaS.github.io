@@ -113,5 +113,48 @@ class PruebaModelo(unittest.TestCase):
         self.assertEqual(db.execute("PRAGMA foreign_key_check").fetchall(), [])
 
 
+class PruebaAnalisis(unittest.TestCase):
+    """Comprueba las vistas con CTE y funciones de ventana de analisis.sql."""
+
+    def setUp(self):
+        productos = dict(PRODUCTOS, **{"FIL-PLA-BLA": dict(PRODUCTOS["FIL-PLA-NEG"],
+                                                          sku="FIL-PLA-BLA",
+                                                          nombre="PLA blanco")})
+        clientes = dict(CLIENTES, C0002=dict(CLIENTES["C0001"], cliente_id="C0002"))
+        filas = [
+            ["P1", "2025-01-10", "C0001", "Web", "FIL-PLA-NEG", "1", "10000", "0"],
+            ["P2", "2025-02-10", "C0001", "Tienda", "FIL-PLA-NEG", "2", "10000", "0"],
+            ["P3", "2025-03-10", "C0002", "Web", "FIL-PLA-BLA", "1", "5000", "0"],
+        ]
+        with tempfile.TemporaryDirectory() as carpeta:
+            validas, rechazadas = etl.transformar(
+                escribir_ventas(carpeta, filas), productos, clientes)
+        self.db = sqlite3.connect(":memory:")
+        self.addCleanup(self.db.close)
+        for archivo in ("modelo.sql", "analisis.sql"):
+            self.db.executescript((CARPETA / archivo).read_text(encoding="utf-8"))
+        etl.cargar(self.db, validas, rechazadas, productos, clientes)
+
+    def test_acumulado_mes_anterior_y_promedio_movil(self):
+        filas = self.db.execute("""
+            SELECT mes, acumulado_anio_clp, mes_anterior_clp, promedio_movil_3m_clp
+            FROM v_mensual_acumulado ORDER BY mes""").fetchall()
+        self.assertEqual(filas, [(1, 10000, None, 10000.0),
+                                 (2, 30000, 10000, 15000.0),
+                                 (3, 35000, 20000, 11667.0)])
+
+    def test_ranking_y_participacion_por_categoria(self):
+        filas = self.db.execute("""
+            SELECT sku, puesto_categoria, participacion_pct
+            FROM v_ranking_productos ORDER BY puesto_categoria""").fetchall()
+        self.assertEqual(filas, [("FIL-PLA-NEG", 1, 85.7), ("FIL-PLA-BLA", 2, 14.3)])
+
+    def test_pareto_clasifica_clientes_por_venta_acumulada(self):
+        filas = self.db.execute("""
+            SELECT puesto, cliente_id, acumulado_pct, clase
+            FROM v_pareto_clientes ORDER BY puesto""").fetchall()
+        self.assertEqual(filas, [(1, "C0001", 85.7, "A"), (2, "C0002", 100.0, "B")])
+
+
 if __name__ == "__main__":
     unittest.main()

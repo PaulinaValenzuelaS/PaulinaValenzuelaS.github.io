@@ -1,6 +1,6 @@
 # Tablero de ventas con modelo estrella
 
-Flujo completo de BI para una tienda ficticia de impresión 3D: datos crudos con errores, ETL con validación, modelo estrella en SQLite, vistas de KPI en SQL y un tablero web interactivo.
+Flujo completo de BI para una tienda ficticia de impresión 3D: datos crudos con errores, ETL con validación, modelo estrella en SQLite, vistas de KPI en SQL, análisis con CTE y funciones de ventana, y un tablero web interactivo.
 
 ![Tablero de ventas](../docs/capturas/tablero-bi.png)
 
@@ -22,7 +22,7 @@ python etl.py
 
 Luego abre `dashboard/index.html` en el navegador. Los datos ya vienen generados. Para recrearlos usa `python generar_datos.py`. La semilla es fija, así que el resultado es siempre el mismo.
 
-Resultado esperado: 5.342 líneas cargadas y 10 rechazadas. La venta neta de 2025 es $96.825.754 CLP, un 24,6% más que en 2024.
+Resultado esperado: 5.342 líneas cargadas y 10 rechazadas. La venta neta de 2025 es $96.825.754 CLP, un 24,6% más que en 2024. En 2025, 224 de 416 clientes suman el 80% de la venta.
 
 ## Modelo de datos
 
@@ -94,6 +94,37 @@ Lo que **sí** se respeta: claves sustitutas en cada dimensión con su clave de 
 
 El tablero filtra por año y canal. Incluye la tendencia mensual contra el año anterior, la venta por categoría y por macrozona, la mezcla de canales y los 10 productos con más venta.
 
+## Análisis con CTE y funciones de ventana
+
+[`analisis.sql`](analisis.sql) agrega tres vistas sobre el modelo, para todos los canales. Cada una parte de una **CTE** (`WITH`), una consulta con nombre que se usa como tabla, y usa **funciones de ventana** (`OVER`), que calculan sobre un grupo de filas sin agruparlas: cada fila conserva su detalle y recibe además el total, el puesto o el valor anterior.
+
+| Vista | Pregunta que responde | Funciones de ventana |
+| --- | --- | --- |
+| `v_mensual_acumulado` | ¿Cuánto llevamos en el año y cómo va cada mes contra el anterior y contra el mismo mes del año pasado? | `SUM() OVER (PARTITION BY anio ORDER BY mes)`, `LAG()`, promedio móvil con `ROWS BETWEEN 2 PRECEDING AND CURRENT ROW` |
+| `v_ranking_productos` | ¿Qué productos lideran su categoría y qué parte de ella venden? | `RANK()`, `SUM() OVER (PARTITION BY ...)` |
+| `v_pareto_clientes` | ¿Qué clientes hacen el 80% de la venta? (clases A, B y C) | `ROW_NUMBER()`, suma acumulada con una ventana con nombre (`WINDOW`) |
+
+Ejemplo, el ranking de productos:
+
+```sql
+WITH venta_producto AS (
+    SELECT anio, sku, nombre, categoria, SUM(venta_neta_clp) AS venta_neta_clp
+    FROM v_producto
+    GROUP BY anio, sku, nombre, categoria
+)
+SELECT anio, categoria, nombre, venta_neta_clp,
+       RANK() OVER (PARTITION BY anio, categoria ORDER BY venta_neta_clp DESC) AS puesto,
+       ROUND(100.0 * venta_neta_clp
+             / SUM(venta_neta_clp) OVER (PARTITION BY anio, categoria), 1) AS participacion_pct
+FROM venta_producto;
+```
+
+En 2025, el filamento PLA negro lidera Filamentos con el 33,1% de la categoría, y la impresora básica vende el 58,3% de Impresoras. Para consultarlas, abre `salida/ventas.sqlite` en DB Browser for SQLite o en DBeaver, o desde Python:
+
+```powershell
+python -c "import sqlite3; [print(f) for f in sqlite3.connect('salida/ventas.sqlite').execute('SELECT * FROM v_pareto_clientes WHERE anio = 2025 LIMIT 5')]"
+```
+
 ## Usarlo en Power BI
 
 Importa los CSV de `salida/` y relaciona `fact_ventas` con cada dimensión por su columna `*_key`. Marca `dim_fecha` como tabla de fechas. Medidas de ejemplo:
@@ -117,4 +148,4 @@ Los datos son ficticios. El costo unitario es fijo en los dos años y los precio
 python -m unittest -v
 ```
 
-Las pruebas cubren la normalización de canal y SKU, el cálculo de montos, cada motivo de rechazo, los duplicados y el encabezado. También verifican que las vistas cuadren con los hechos y que no queden claves foráneas huérfanas. La generación de datos es reproducible: la misma semilla produce siempre los mismos archivos. El código sigue PEP 8 y PEP 257, revisado con `ruff check .` desde la raíz.
+Las pruebas cubren la normalización de canal y SKU, el cálculo de montos, cada motivo de rechazo, los duplicados y el encabezado. También verifican que las vistas cuadren con los hechos, que no queden claves foráneas huérfanas y que el acumulado, el ranking y la clasificación de Pareto den el resultado esperado con datos pequeños calculados a mano. La generación de datos es reproducible: la misma semilla produce siempre los mismos archivos. El código sigue PEP 8 y PEP 257, revisado con `ruff check .` desde la raíz.

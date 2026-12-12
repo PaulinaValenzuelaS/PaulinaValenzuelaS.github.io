@@ -1,7 +1,7 @@
 """ETL: valida ventas crudas, carga un modelo estrella en SQLite y exporta datos para el tablero.
 
 Salidas:
-  salida/ventas.sqlite          modelo estrella con vistas de KPI
+  salida/ventas.sqlite          modelo estrella con vistas de KPI y de análisis
   salida/*.csv                  tablas del modelo, listas para Power BI o Excel
   salida/rechazados.csv         filas descartadas con su motivo
   dashboard/datos.js            agregados que lee el tablero web
@@ -179,6 +179,7 @@ def main():
     db = sqlite3.connect(args.salida / "ventas.sqlite")
     try:
         db.executescript((CARPETA / "modelo.sql").read_text(encoding="utf-8"))
+        db.executescript((CARPETA / "analisis.sql").read_text(encoding="utf-8"))
         with db:
             cargar(db, validas, rechazadas, productos, clientes)
         for tabla in ("dim_fecha", "dim_producto", "dim_cliente", "dim_canal",
@@ -191,6 +192,10 @@ def main():
                 FROM v_mensual GROUP BY anio"""):
             venta_texto = f"{venta:,}".replace(",", ".")
             print(f"{anio}: venta neta ${venta_texto} CLP · margen bruto {margen:.1f}%")
+        for anio, clase_a, clientes in db.execute("""
+                SELECT anio, SUM(clase = 'A'), COUNT(*)
+                FROM v_pareto_clientes GROUP BY anio"""):
+            print(f"{anio}: {clase_a} de {clientes} clientes suman el 80% de la venta (clase A)")
     finally:
         db.close()
     print(f"Líneas cargadas: {len(validas)} · rechazadas: {len(rechazadas)}")

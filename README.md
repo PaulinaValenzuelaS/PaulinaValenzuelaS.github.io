@@ -15,7 +15,7 @@ Proyectos que muestran el ciclo completo del dato: validar y cruzar archivos, mo
 | Proyecto | Tecnologías | Qué muestra |
 | --- | --- | --- |
 | [Pronóstico de demanda eléctrica (MLOps)](09-mlops-demanda-energia/) | Python, scikit-learn, Airflow, MLflow, FastAPI, Docker | Pipelines de entrenamiento y monitoreo, Model Registry con alias champion, detección de drift y reentrenamiento automático. |
-| [Tablero de ventas (BI)](08-bi-ventas/) | Python, SQL, SQLite, JavaScript, DAX | ETL con validación, modelo estrella, vistas de KPI y tablero interactivo con comparación anual. |
+| [Tablero de ventas (BI)](08-bi-ventas/) | Python, SQL, SQLite, JavaScript, DAX | ETL con validación, modelo estrella, vistas de KPI, análisis con CTE y funciones de ventana, y tablero interactivo con comparación anual. |
 | [Conciliación bancaria](01-conciliacion/) | Python, SQL, SQLite | Validación de archivos, reglas de conciliación y trazabilidad de excepciones. |
 | [Seguimiento de SLA](04-sla-fastapi-react/) | Python, FastAPI, React, SQLite | API documentada, cálculo de plazos, filtros e indicadores de cumplimiento. |
 | [Control de presupuesto](06-presupuesto-dotnet/) | C#, ASP.NET Core | Proyección de gasto, validaciones y alertas por centro de costo. |
@@ -39,7 +39,7 @@ Cada proyecto sigue la convención oficial de su lenguaje, documenta su código 
 | Proyecto | Convención de estilo | Documentación | Pruebas | Base de datos |
 | --- | --- | --- | --- | --- |
 | 09 MLOps | PEP 8 (ruff) | Docstrings PEP 257 | unittest · 7 | No usa (MLflow guarda el registro) |
-| 08 Tablero BI | PEP 8 (ruff) | Docstrings PEP 257 | unittest · 7 | Modelo estrella (desnormalizado a propósito, justificado) |
+| 08 Tablero BI | PEP 8 (ruff) | Docstrings PEP 257 | unittest · 10 | Modelo estrella (desnormalizado a propósito, justificado) |
 | 01 Conciliación | PEP 8 (ruff) | Docstrings PEP 257 | unittest · 4 | 3FN |
 | 04 SLA | PEP 8 (ruff) · ESLint | Docstrings · JSDoc | unittest + TestClient · 6 | 3FN, con un plazo guardado a propósito |
 | 06 Presupuesto | Convenciones de C# | Comentarios XML `///` | xUnit · 13 | No usa |
