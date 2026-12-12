@@ -4,7 +4,8 @@ import js from '@eslint/js';
 import globals from 'globals';
 
 export default [
-  { ignores: ['**/node_modules/**', '**/demo/assets/**', '**/vendor/**', '**/dist/**', '08-bi-ventas/dashboard/datos.js', '12-torneos/frontend/**', '12-torneos/demo/**'] },
+  { ignores: ['**/node_modules/**', '**/demo/assets/**', '**/vendor/**', '**/dist/**', '08-bi-ventas/dashboard/datos.js', '12-torneos/frontend/**', '12-torneos/demo/**',
+    '14-revisor-licitaciones/demo/**', '14-revisor-licitaciones/.next/**'] },
   js.configs.recommended,
   {
     // Código que corre en el navegador.
@@ -28,7 +29,7 @@ export default [
   },
   {
     // Código que corre en Node.js.
-    files: ['02-api-tickets/**/*.mjs'],
+    files: ['02-api-tickets/**/*.mjs', '14-revisor-licitaciones/scripts/*.mjs'],
     languageOptions: { ecmaVersion: 'latest', sourceType: 'module', globals: globals.node },
   },
   {

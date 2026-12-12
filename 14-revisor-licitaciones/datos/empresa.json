@@ -1,0 +1,10 @@
+{
+  "nombre": "TecnoNorte SpA (empresa ficticia)",
+  "anios_experiencia": 4,
+  "proyectos_sector_publico": 1,
+  "certificaciones": ["CompTIA A+", "Professional Scrum Master (PSM I)"],
+  "patrimonio_clp": 25000000,
+  "registro_proveedores": true,
+  "comuna": "La Serena",
+  "garantia_maxima_clp": 3000000
+}

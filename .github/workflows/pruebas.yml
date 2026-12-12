@@ -1,4 +1,4 @@
-# Corre las pruebas y las revisiones de estilo de los 9 proyectos en cada cambio.
+# Corre las pruebas y las revisiones de estilo de los proyectos en cada cambio.
 # Cada lenguaje tiene su propio trabajo, así un fallo indica de inmediato dónde está.
 name: Pruebas
 
@@ -128,3 +128,23 @@ jobs:
         run: npm ci
       - name: Compilar (TypeScript y plantillas en modo estricto)
         run: npx ng build --configuration demo --output-path ../dist-ci
+
+  nextjs:
+    name: Next.js y TypeScript (14)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 14-revisor-licitaciones
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Instalar dependencias
+        run: npm ci
+      - name: Pruebas (node:test, el agente con una API simulada)
+        run: npm test
+      - name: Evals sobre las grabaciones
+        run: npm run evals
+      - name: Compilar (TypeScript estricto y exportación estática)
+        run: DEMO=1 npx next build

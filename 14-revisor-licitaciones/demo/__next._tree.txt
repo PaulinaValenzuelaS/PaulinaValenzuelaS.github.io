@@ -1,0 +1,3 @@
+:HL["/14-revisor-licitaciones/demo/_next/static/chunks/44sag53hzem4l.css","style"]
+1:[["children",{"s":"__PAGE__","h":160}]]
+0:{"b":"Bw5vA79uusx6qK3lTw4wz","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

@@ -111,6 +111,15 @@ const GUIAS = {
       'Registra resultados hasta la final.',
       'Intenta un empate: no se permite.'],
   },
+  '14-revisor-licitaciones/': {
+    problema: 'Las pymes pierden licitaciones públicas por un requisito escondido en un anexo, un plazo mal contado o fechas que no coinciden.',
+    pasos: ['Un agente de IA con un modelo abierto lee las bases por secciones, busca datos repetidos y calcula cada plazo con los festivos de Chile.',
+      'Entrega un informe validado: requisitos, plazos, garantías, criterios y riesgos.',
+      'El código compara los requisitos con tu empresa y las evals miden si el agente acertó.'],
+    probar: ['Pulsa "Reproducir" para ver paso a paso lo que hizo el agente.',
+      'En "Mantención de equipos", cambia la comuna de tu empresa a Valle Alto: el requisito del anexo pasa a cumplido.',
+      'Abre "Insumos de impresión 3D": tiene dos fechas de cierre distintas y ponderaciones que suman 110%.'],
+  },
   '13-lector-boletas/': {
     problema: 'Digitar boletas y facturas a mano es lento, y los errores de RUT, montos o IVA se descubren tarde.',
     pasos: ['El OCR lee el texto de la imagen en tu navegador.',

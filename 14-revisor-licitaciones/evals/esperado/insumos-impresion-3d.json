@@ -1,0 +1,23 @@
+{
+  "requisitos": [
+    { "tipo": "registro_proveedores" },
+    { "tipo": "experiencia_anios", "minimo": 1 },
+    { "tipo": "documento", "incluye": "muestra" },
+    { "tipo": "documento", "incluye": "ficha" }
+  ],
+  "plazos": [
+    { "hito": "consultas", "fecha": "2027-01-14" },
+    { "hito": "respuestas", "fecha": "2027-01-18" },
+    { "hito": "cierre", "fecha": "2027-01-25" },
+    { "hito": "cierre", "fecha": "2027-01-22" },
+    { "hito": "muestras", "fecha": "2027-01-21" }
+  ],
+  "garantias": [
+    { "tipo": "fiel_cumplimiento", "porcentaje": 5 }
+  ],
+  "ponderacion_total": 110,
+  "riesgos": [
+    { "nombre": "Dos fechas de cierre distintas", "incluye": ["22"] },
+    { "nombre": "Ponderaciones suman 110%", "incluye": ["110"] }
+  ]
+}

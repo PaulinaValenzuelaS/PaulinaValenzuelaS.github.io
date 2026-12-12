@@ -1,0 +1,25 @@
+{
+  "requisitos": [
+    { "tipo": "registro_proveedores" },
+    { "tipo": "patrimonio_clp", "minimo": 30000000 },
+    { "tipo": "experiencia_anios", "minimo": 3 },
+    { "tipo": "proyectos_similares", "minimo": 2 },
+    { "tipo": "certificacion", "incluye": "27001" },
+    { "tipo": "certificacion", "incluye": "PMP" }
+  ],
+  "plazos": [
+    { "hito": "consultas", "fecha": "2027-01-08" },
+    { "hito": "visita", "fecha": "2027-01-07" },
+    { "hito": "cierre", "fecha": "2027-01-19" }
+  ],
+  "garantias": [
+    { "tipo": "seriedad", "monto_clp": 1500000 },
+    { "tipo": "fiel_cumplimiento", "porcentaje": 10 }
+  ],
+  "ponderacion_total": 100,
+  "riesgos": [
+    { "nombre": "Plazo de 90 días para 9 centros", "incluye": ["90 dias"] },
+    { "nombre": "Garantía de fiel cumplimiento del 10%", "incluye": ["garantia", "10"] },
+    { "nombre": "Cesión de la propiedad intelectual", "incluye": ["propiedad"] }
+  ]
+}

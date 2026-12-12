@@ -1,0 +1,218 @@
+{
+  "insumos-impresion-3d": [
+    {
+      "grupo": "Requisitos",
+      "nombre": "Registro de Proveedores",
+      "ok": true
+    },
+    {
+      "grupo": "Requisitos",
+      "nombre": "Experiencia (años) ≥ 1",
+      "ok": true
+    },
+    {
+      "grupo": "Requisitos",
+      "nombre": "Documento: muestra",
+      "ok": true
+    },
+    {
+      "grupo": "Requisitos",
+      "nombre": "Documento: ficha",
+      "ok": true
+    },
+    {
+      "grupo": "Plazos",
+      "nombre": "Consultas: 2027-01-14",
+      "ok": true
+    },
+    {
+      "grupo": "Plazos",
+      "nombre": "Respuestas: 2027-01-18",
+      "ok": true
+    },
+    {
+      "grupo": "Plazos",
+      "nombre": "Cierre: 2027-01-25",
+      "ok": true
+    },
+    {
+      "grupo": "Plazos",
+      "nombre": "Cierre: 2027-01-22",
+      "ok": true
+    },
+    {
+      "grupo": "Plazos",
+      "nombre": "Muestras: 2027-01-21",
+      "ok": false
+    },
+    {
+      "grupo": "Garantías",
+      "nombre": "Fiel cumplimiento 5%",
+      "ok": true
+    },
+    {
+      "grupo": "Ponderación",
+      "nombre": "suma 110%",
+      "ok": true
+    },
+    {
+      "grupo": "Riesgos",
+      "nombre": "Dos fechas de cierre distintas",
+      "ok": true
+    },
+    {
+      "grupo": "Riesgos",
+      "nombre": "Ponderaciones suman 110%",
+      "ok": true
+    }
+  ],
+  "mantencion-equipos": [
+    {
+      "grupo": "Requisitos",
+      "nombre": "Registro de Proveedores",
+      "ok": true
+    },
+    {
+      "grupo": "Requisitos",
+      "nombre": "Experiencia (años) ≥ 2",
+      "ok": true
+    },
+    {
+      "grupo": "Requisitos",
+      "nombre": "Certificación: CompTIA",
+      "ok": true
+    },
+    {
+      "grupo": "Requisitos",
+      "nombre": "Ubicación: Valle Alto",
+      "ok": true
+    },
+    {
+      "grupo": "Requisitos",
+      "nombre": "Documento: declaración",
+      "ok": true
+    },
+    {
+      "grupo": "Plazos",
+      "nombre": "Consultas: 2026-12-21",
+      "ok": true
+    },
+    {
+      "grupo": "Plazos",
+      "nombre": "Respuestas: 2026-12-24",
+      "ok": false
+    },
+    {
+      "grupo": "Plazos",
+      "nombre": "Cierre: 2026-12-29",
+      "ok": false
+    },
+    {
+      "grupo": "Plazos",
+      "nombre": "Adjudicación: 2027-01-18",
+      "ok": false
+    },
+    {
+      "grupo": "Garantías",
+      "nombre": "Seriedad $500.000",
+      "ok": true
+    },
+    {
+      "grupo": "Garantías",
+      "nombre": "Fiel cumplimiento 5%",
+      "ok": true
+    },
+    {
+      "grupo": "Ponderación",
+      "nombre": "suma 100%",
+      "ok": true
+    },
+    {
+      "grupo": "Riesgos",
+      "nombre": "Local en la comuna (anexo)",
+      "ok": true
+    },
+    {
+      "grupo": "Riesgos",
+      "nombre": "Multa por equipo y por día",
+      "ok": true
+    }
+  ],
+  "plataforma-reservas": [
+    {
+      "grupo": "Requisitos",
+      "nombre": "Registro de Proveedores",
+      "ok": true
+    },
+    {
+      "grupo": "Requisitos",
+      "nombre": "Patrimonio ≥ 30.000.000",
+      "ok": true
+    },
+    {
+      "grupo": "Requisitos",
+      "nombre": "Experiencia (años) ≥ 3",
+      "ok": true
+    },
+    {
+      "grupo": "Requisitos",
+      "nombre": "Proyectos similares ≥ 2",
+      "ok": true
+    },
+    {
+      "grupo": "Requisitos",
+      "nombre": "Certificación: 27001",
+      "ok": true
+    },
+    {
+      "grupo": "Requisitos",
+      "nombre": "Certificación: PMP",
+      "ok": true
+    },
+    {
+      "grupo": "Plazos",
+      "nombre": "Consultas: 2027-01-08",
+      "ok": true
+    },
+    {
+      "grupo": "Plazos",
+      "nombre": "Visita: 2027-01-07",
+      "ok": false
+    },
+    {
+      "grupo": "Plazos",
+      "nombre": "Cierre: 2027-01-19",
+      "ok": true
+    },
+    {
+      "grupo": "Garantías",
+      "nombre": "Seriedad $1.500.000",
+      "ok": true
+    },
+    {
+      "grupo": "Garantías",
+      "nombre": "Fiel cumplimiento 10%",
+      "ok": true
+    },
+    {
+      "grupo": "Ponderación",
+      "nombre": "suma 100%",
+      "ok": true
+    },
+    {
+      "grupo": "Riesgos",
+      "nombre": "Plazo de 90 días para 9 centros",
+      "ok": true
+    },
+    {
+      "grupo": "Riesgos",
+      "nombre": "Garantía de fiel cumplimiento del 10%",
+      "ok": false
+    },
+    {
+      "grupo": "Riesgos",
+      "nombre": "Cesión de la propiedad intelectual",
+      "ok": true
+    }
+  ]
+}
