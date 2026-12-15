@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Liquidaciones de sueldo · demo</title>
+  <link rel="stylesheet" href="../../sitio/demo.css?v=20261215b">
+  <style>
+    .liquidacion td.num, .liquidacion th.num { white-space: nowrap; }
+    .liquidacion tfoot td { font-weight: 700; border-top: 2px solid var(--border); }
+    .liquido { font-size: 1.6rem; font-weight: 700; margin: 4px 0 0; }
+    .campos-demo { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); align-items: end; }
+    .campos-demo label { display: grid; gap: 4px; min-width: 0; }
+    .campos-demo input, .campos-demo select { width: 100%; min-width: 0; box-sizing: border-box; }
+    pre.api { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .8rem; background: var(--surface-1);
+      border: 1px solid var(--border); border-radius: 8px; padding: 10px; margin: 8px 0 0; }
+  </style>
+</head>
+<body>
+  <div class="demo-aviso">
+    <a href="../../index.html">← Portafolio</a>
+    <span>Demo: el cálculo de la API en Spring Boot está replicado en JavaScript para probarlo aquí (las pruebas comprueban que ambos den lo mismo). Datos, AFP y parámetros son de ejemplo.</span>
+    <a href="../README.md" data-codigo="15-liquidaciones-spring/">Ver código</a>
+  </div>
+  <main>
+    <h1>Liquidaciones de sueldo</h1>
+    <p class="bajada">Calcular una liquidación a mano o en planillas es propenso a errores: topes imponibles, gratificación con tope,
+      el 7 % de salud frente al plan de isapre y los tramos del impuesto único. Esta API en Spring Boot hace el cálculo,
+      guarda a los trabajadores y protege el acceso con usuarios, roles y tokens JWT.</p>
+
+    <div class="rejilla">
+      <section class="tarjeta">
+        <h2>Trabajador</h2>
+        <form id="formulario" class="campos-demo">
+          <label>Empleado de ejemplo<select id="empleado"></select></label>
+          <label>Sueldo base<input id="sueldo" type="number" min="529000" step="1000" required></label>
+          <label>AFP<select id="afp"></select></label>
+          <label>Salud<select id="salud"><option value="">Fonasa</option><option value="isapre">Isapre</option></select></label>
+          <label>Plan isapre (UF)<input id="plan" type="number" min="0.1" max="50" step="0.1"></label>
+          <label>Contrato<select id="contrato"><option value="INDEFINIDO">Indefinido</option><option value="PLAZO_FIJO">Plazo fijo</option></select></label>
+          <label>Días trabajados<input id="dias" type="number" min="1" max="30" value="30" required></label>
+          <label>Horas extra<input id="horas" type="number" min="0" max="100" step="0.5" value="0" required></label>
+          <label>Bonos imponibles<input id="bonos" type="number" min="0" step="1000" value="0" required></label>
+          <label>Colación y movilización<input id="noimp" type="number" min="0" step="1000" value="0" required></label>
+        </form>
+        <p class="error" id="error" role="alert"></p>
+        <h2 style="margin-top:18px">Así se pide a la API</h2>
+        <p class="pista">Primero se obtiene un token con <code>POST /api/auth/login</code>; dura 30 minutos. El rol LECTOR puede calcular, solo ADMIN crea empleados.</p>
+        <pre class="api" id="api"></pre>
+      </section>
+      <section class="tarjeta" id="resultado" aria-live="polite">
+        <h2>Liquidación</h2>
+        <div class="tabla"><table class="liquidacion">
+          <thead><tr><th>Haberes</th><th class="num">Monto</th></tr></thead>
+          <tbody id="haberes"></tbody>
+          <tfoot><tr><td>Total haberes</td><td class="num" id="total-haberes"></td></tr></tfoot>
+        </table></div>
+        <div class="tabla" style="margin-top:12px"><table class="liquidacion">
+          <thead><tr><th>Descuentos legales</th><th class="num">Monto</th></tr></thead>
+          <tbody id="descuentos"></tbody>
+          <tfoot><tr><td>Total descuentos</td><td class="num" id="total-descuentos"></td></tr></tfoot>
+        </table></div>
+        <p class="pista" style="margin-top:12px" id="bases"></p>
+        <p style="margin:12px 0 0">Líquido a pagar</p>
+        <p class="liquido" id="liquido"></p>
+      </section>
+    </div>
+  </main>
+  <script src="../../sitio/datos.js?v=20261215b"></script>
+  <script src="../../sitio/aviso-demo.js?v=20261215b"></script>
+  <script src="calculo.js?v=20261215b"></script>
+  <script>
+    // Mismos datos de ejemplo que src/main/resources/data.sql.
+    const AFP = { ANDES: ['Andes', 0.0127], PACIFICO: ['Pacífico', 0.0058], DESIERTO: ['Desierto', 0.0145] };
+    const EMPLEADOS = [
+      { id: 1, nombre: 'Camila Rojas Pérez', sueldo: 650000, afp: 'PACIFICO', plan: null, contrato: 'PLAZO_FIJO' },
+      { id: 2, nombre: 'Diego Muñoz Soto', sueldo: 1200000, afp: 'ANDES', plan: null, contrato: 'INDEFINIDO' },
+      { id: 3, nombre: 'Valentina Araya Díaz', sueldo: 3500000, afp: 'DESIERTO', plan: 4.2, contrato: 'INDEFINIDO' },
+      { id: 4, nombre: 'Tomás Fuentes Vega', sueldo: 6500000, afp: 'ANDES', plan: 6.5, contrato: 'INDEFINIDO' },
+    ];
+    const $ = id => document.getElementById(id);
+    const clp = n => '$' + n.toLocaleString('es-CL');
+    const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const fila = l => `<tr><td>${esc(l.concepto)}</td><td class="num">${clp(l.monto)}</td></tr>`;
+
+    $('empleado').innerHTML = EMPLEADOS.map(e => `<option value="${e.id}">${esc(e.nombre)}</option>`).join('');
+    $('afp').innerHTML = Object.entries(AFP).map(([c, [n, com]]) => `<option value="${c}">${n} (${String(com * 100).replace('.', ',')} %)</option>`).join('');
+
+    function cargarEmpleado() {
+      const e = EMPLEADOS.find(x => x.id === Number($('empleado').value));
+      $('sueldo').value = e.sueldo; $('afp').value = e.afp; $('contrato').value = e.contrato;
+      $('salud').value = e.plan ? 'isapre' : ''; $('plan').value = e.plan ?? '';
+      calcular();
+    }
+
+    function calcular() {
+      $('error').textContent = '';
+      $('plan').disabled = $('salud').value !== 'isapre';
+      const invalido = [...document.querySelectorAll('#formulario input:not(:disabled)')].find(i => !i.checkValidity());
+      if (invalido) {
+        $('error').textContent = `Revisa "${invalido.closest('label').firstChild.textContent.trim()}": ${invalido.validationMessage}`;
+        return;
+      }
+      const [nombreAfp, comisionAfp] = AFP[$('afp').value];
+      const mes = { diasTrabajados: +$('dias').value, horasExtra: +$('horas').value,
+        bonosImponibles: +$('bonos').value, noImponibles: +$('noimp').value };
+      const l = Liquidacion.calcular({ sueldoBase: +$('sueldo').value, nombreAfp, comisionAfp,
+        planIsapreUf: $('salud').value === 'isapre' ? +$('plan').value : null,
+        contratoIndefinido: $('contrato').value === 'INDEFINIDO' }, mes);
+      $('haberes').innerHTML = l.haberes.map(fila).join('');
+      $('descuentos').innerHTML = l.descuentos.map(fila).join('');
+      $('total-haberes').textContent = clp(l.totalHaberes);
+      $('total-descuentos').textContent = clp(l.totalDescuentos);
+      $('liquido').textContent = clp(l.liquido);
+      $('bases').textContent = `Total imponible ${clp(l.totalImponible)} · imponible con tope (87,8 UF) ${clp(l.imponibleTopado)}`
+        + ` · base tributable ${clp(l.baseTributable)}`;
+      $('api').textContent = `POST /api/empleados/${$('empleado').value}/liquidacion\nAuthorization: Bearer eyJhbGciOiJIUzI1NiJ9…\n\n`
+        + JSON.stringify(mes, null, 2) + `\n\n→ 200 OK  { …, "liquido": ${l.liquido} }`;
+    }
+
+    $('empleado').addEventListener('change', cargarEmpleado);
+    $('formulario').addEventListener('input', calcular);
+    $('formulario').addEventListener('change', e => { if (e.target.id !== 'empleado') calcular(); });
+    $('formulario').addEventListener('submit', e => e.preventDefault());
+    $('empleado').value = '2';
+    cargarEmpleado();
+  </script>
+</body>
+</html>

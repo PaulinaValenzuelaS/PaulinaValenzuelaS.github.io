@@ -111,6 +111,15 @@ const GUIAS = {
       'Registra resultados hasta la final.',
       'Intenta un empate: no se permite.'],
   },
+  '15-liquidaciones-spring/': {
+    problema: 'Calcular liquidaciones en planillas lleva a errores en topes, gratificación, salud e impuesto que se notan tarde.',
+    pasos: ['La API en Spring Boot guarda a los trabajadores y calcula la liquidación con reglas chilenas y parámetros por período.',
+      'El acceso usa login con JWT y roles: LECTOR calcula y solo ADMIN crea trabajadores.',
+      'Aquí el cálculo está replicado en JavaScript; las pruebas comprueban que dé lo mismo que Java.'],
+    probar: ['Elige a Tomás Fuentes: su plan de isapre supera el 7 %, pero solo el 7 % rebaja el impuesto.',
+      'Cambia el contrato a plazo fijo: desaparece el seguro de cesantía.',
+      'Baja los días trabajados o agrega horas extra y mira cómo cambia la gratificación.'],
+  },
   '14-revisor-licitaciones/': {
     problema: 'Las pymes pierden licitaciones públicas por un requisito escondido en un anexo, un plazo mal contado o fechas que no coinciden.',
     pasos: ['Un agente de IA con un modelo abierto lee las bases por secciones, busca datos repetidos y calcula cada plazo con los festivos de Chile.',

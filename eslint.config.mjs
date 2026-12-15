@@ -28,6 +28,11 @@ export default [
     },
   },
   {
+    // Cálculo de la demo del 15: se carga en el navegador y también lo prueba Node (CommonJS).
+    files: ['15-liquidaciones-spring/demo/*.js'],
+    languageOptions: { sourceType: 'commonjs', globals: { ...globals.browser, ...globals.node } },
+  },
+  {
     // Código que corre en Node.js.
     files: ['02-api-tickets/**/*.mjs', '14-revisor-licitaciones/scripts/*.mjs'],
     languageOptions: { ecmaVersion: 'latest', sourceType: 'module', globals: globals.node },
