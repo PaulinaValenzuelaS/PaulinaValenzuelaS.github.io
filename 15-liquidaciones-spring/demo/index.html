@@ -12,6 +12,8 @@
     .campos-demo { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); align-items: end; }
     .campos-demo label { display: grid; gap: 4px; min-width: 0; }
     .campos-demo input, .campos-demo select { width: 100%; min-width: 0; box-sizing: border-box; }
+    .campos-demo .ancho { grid-column: span 2; }
+    @media (max-width: 420px) { .campos-demo .ancho { grid-column: auto; } }
     pre.api { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .8rem; background: var(--surface-1);
       border: 1px solid var(--border); border-radius: 8px; padding: 10px; margin: 8px 0 0; }
   </style>
@@ -32,7 +34,7 @@
       <section class="tarjeta">
         <h2>Trabajador</h2>
         <form id="formulario" class="campos-demo">
-          <label>Empleado de ejemplo<select id="empleado"></select></label>
+          <label class="ancho">Empleado de ejemplo<select id="empleado"></select></label>
           <label>Sueldo base<input id="sueldo" type="number" min="529000" step="1000" required></label>
           <label>AFP<select id="afp"></select></label>
           <label>Salud<select id="salud"><option value="">Fonasa</option><option value="isapre">Isapre</option></select></label>
