@@ -139,7 +139,9 @@ jobs:
       - name: PHPUnit
         run: composer test
       - name: Blueprint de Playground (JSON válido)
-        run: php -r 'json_decode(file_get_contents("blueprint.json"), flags: JSON_THROW_ON_ERROR);'
+        run: |
+          php -r 'json_decode(file_get_contents("blueprint.json"), flags: JSON_THROW_ON_ERROR);'
+          php -r 'json_decode(file_get_contents("blueprint-local.json"), flags: JSON_THROW_ON_ERROR);'
 
   angular:
     name: Angular (12, compilación estricta)
