@@ -42,7 +42,7 @@ jobs:
         run: python -m unittest -v
 
   javascript:
-    name: JavaScript (02, 03, 13, 15 y demos)
+    name: JavaScript (02, 03, 13, 15, 16 y demos)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -61,6 +61,8 @@ jobs:
         run: node --test 13-lector-boletas/tests/boletas.test.mjs
       - name: 15 Réplica del cálculo de liquidaciones
         run: node --test 15-liquidaciones-spring/demo/calculo.test.js
+      - name: 16 Réplica del cálculo de precios
+        run: node --test 16-tienda-3d/demo/precio.test.js
 
   java:
     name: Java (05 y 15)
@@ -117,6 +119,27 @@ jobs:
         run: composer lint
       - name: PHPUnit
         run: composer test
+
+  wordpress:
+    name: WordPress (16, plugin y tema)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 16-tienda-3d
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          tools: composer
+      - name: Instalar dependencias
+        run: composer install --no-interaction --no-progress
+      - name: Estilo (WordPress Coding Standards)
+        run: composer lint
+      - name: PHPUnit
+        run: composer test
+      - name: Blueprint de Playground (JSON válido)
+        run: php -r 'json_decode(file_get_contents("blueprint.json"), flags: JSON_THROW_ON_ERROR);'
 
   angular:
     name: Angular (12, compilación estricta)

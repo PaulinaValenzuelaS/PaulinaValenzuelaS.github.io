@@ -33,8 +33,18 @@ export default [
     languageOptions: { sourceType: 'commonjs', globals: { ...globals.browser, ...globals.node } },
   },
   {
+    // Precios de la demo del 16: se cargan en el navegador y también los prueba Node (CommonJS).
+    files: ['16-tienda-3d/demo/*.js'],
+    languageOptions: { sourceType: 'commonjs', globals: { ...globals.browser, ...globals.node } },
+  },
+  {
+    // Script de la ficha del plugin del 16 (WordPress lo carga como script clásico).
+    files: ['16-tienda-3d/plugin/**/*.js'],
+    languageOptions: { ecmaVersion: 'latest', sourceType: 'script', globals: globals.browser },
+  },
+  {
     // Código que corre en Node.js.
-    files: ['02-api-tickets/**/*.mjs', '14-revisor-licitaciones/scripts/*.mjs'],
+    files: ['02-api-tickets/**/*.mjs', '14-revisor-licitaciones/scripts/*.mjs', '16-tienda-3d/scripts/*.mjs'],
     languageOptions: { ecmaVersion: 'latest', sourceType: 'module', globals: globals.node },
   },
   {

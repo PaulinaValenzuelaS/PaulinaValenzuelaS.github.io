@@ -15,6 +15,7 @@ Proyectos que muestran el ciclo completo del dato: validar y cruzar archivos, mo
 | Proyecto | Tecnologías | Qué muestra |
 | --- | --- | --- |
 | [Pronóstico de demanda eléctrica (MLOps)](09-mlops-demanda-energia/) | Python, scikit-learn, Airflow, MLflow, FastAPI, Docker | Pipelines de entrenamiento y monitoreo, Model Registry con alias champion, detección de drift y reentrenamiento automático. |
+| [Tienda 3D en WordPress](16-tienda-3d/) | PHP, WordPress, WooCommerce, JavaScript, WordPress Playground | Plugin propio con hooks de WooCommerce: visor 3D, material y color con precio recalculado en el carro, opciones guardadas en el pedido y ruta REST de cotización; tema hijo de Storefront. |
 | [Liquidaciones de sueldo](15-liquidaciones-spring/) | Java 21, Spring Boot 4, Spring Security, JPA, H2 | API REST que calcula liquidaciones chilenas (gratificación, AFP, salud, cesantía, impuesto único), con login JWT, roles, BCrypt y límite de intentos. |
 | [Revisor de licitaciones (agente de IA)](14-revisor-licitaciones/) | TypeScript, Next.js, React, Ollama, Zod | Agente con un modelo abierto en local que lee bases de licitación con herramientas, calcula plazos hábiles, y entrega un informe validado; cumplimiento calculado con código y evals. |
 | [Tablero de ventas (BI)](08-bi-ventas/) | Python, SQL, SQLite, JavaScript, DAX | ETL con validación, modelo estrella, vistas de KPI, análisis con CTE y funciones de ventana, y tablero interactivo con comparación anual. |
@@ -53,6 +54,7 @@ Cada proyecto sigue la convención oficial de su lenguaje, documenta su código 
 | 05 Tarifas | Convenciones de Java | Javadoc | JUnit 5 · 14 | No usa |
 | 13 Lector de boletas | ESLint | JSDoc | node:test · 15 | No usa (registro en el navegador) |
 | 14 Revisor de licitaciones | TypeScript estricto | TSDoc | node:test · 10 + evals | No usa |
+| 16 Tienda 3D | WordPress Coding Standards (PHP_CodeSniffer) · ESLint | PHPDoc · JSDoc | PHPUnit · 12 + node:test · 6 | Tablas de WordPress y WooCommerce (no propias) |
 | 15 Liquidaciones | Convenciones de Java | Javadoc | JUnit 5 + MockMvc · 27 | 3FN, con llave foránea y `CHECK` |
 | 03 Cotizador 3D | ESLint | JSDoc | node:test · 5 | No usa |
 
@@ -60,7 +62,7 @@ Revisión de estilo desde la raíz: `ruff check .` para Python y `npx eslint .` 
 
 ## Requisitos
 
-Cada proyecto indica su versión. En resumen: Python 3.10+ (3.12 para el 04), Node.js 24+ (API de tickets) o 20+ (interfaces con Vite y Next.js), JDK 17+ (21 para el 15), SDK de .NET 8 y PHP 8.2 con Composer 2. El 09 corre con Docker Desktop y el agente del 14 con Ollama.
+Cada proyecto indica su versión. En resumen: Python 3.10+ (3.12 para el 04), Node.js 24+ (API de tickets) o 20+ (interfaces con Vite y Next.js), JDK 17+ (21 para el 15), SDK de .NET 8 y PHP 8.2 con Composer 2. El 09 corre con Docker Desktop, el agente del 14 con Ollama y la tienda del 16 con WordPress Playground (en el navegador o con `npx @wp-playground/cli`).
 
 Los proyectos 01, 03, 05 y 08 no necesitan instalar paquetes.
 

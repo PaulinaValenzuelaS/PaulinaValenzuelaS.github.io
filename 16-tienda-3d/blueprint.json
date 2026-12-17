@@ -1,0 +1,85 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "meta": {
+    "title": "Taller 3D: tienda de piezas impresas en 3D",
+    "description": "WooCommerce con un plugin propio (visor 3D, material y color, API de cotización) y un tema hijo de Storefront.",
+    "author": "PaulinaValenzuelaS",
+    "categories": [
+      "WooCommerce"
+    ]
+  },
+  "landingPage": "/",
+  "preferredVersions": {
+    "php": "8.3",
+    "wp": "latest"
+  },
+  "features": {
+    "networking": true
+  },
+  "login": true,
+  "steps": [
+    {
+      "step": "installPlugin",
+      "pluginData": {
+        "resource": "wordpress.org/plugins",
+        "slug": "woocommerce"
+      }
+    },
+    {
+      "step": "installTheme",
+      "themeData": {
+        "resource": "wordpress.org/themes",
+        "slug": "storefront"
+      }
+    },
+    {
+      "step": "setSiteLanguage",
+      "language": "es_CL"
+    },
+    {
+      "step": "activatePlugin",
+      "pluginPath": "woocommerce/woocommerce.php"
+    },
+    {
+      "step": "installPlugin",
+      "pluginData": {
+        "resource": "git:directory",
+        "url": "https://github.com/PaulinaValenzuelaS/PaulinaValenzuelaS.github.io",
+        "ref": "main",
+        "refType": "branch",
+        "path": "16-tienda-3d/plugin/tienda-3d"
+      },
+      "options": {
+        "activate": true,
+        "targetFolderName": "tienda-3d"
+      }
+    },
+    {
+      "step": "installTheme",
+      "themeData": {
+        "resource": "git:directory",
+        "url": "https://github.com/PaulinaValenzuelaS/PaulinaValenzuelaS.github.io",
+        "ref": "main",
+        "refType": "branch",
+        "path": "16-tienda-3d/tema/taller-3d"
+      },
+      "options": {
+        "activate": true,
+        "targetFolderName": "taller-3d"
+      }
+    },
+    {
+      "step": "setSiteOptions",
+      "options": {
+        "blogname": "Taller 3D",
+        "blogdescription": "Piezas impresas en 3D a pedido",
+        "timezone_string": "America/Santiago",
+        "permalink_structure": "/%postname%/"
+      }
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php require '/wordpress/wp-load.php'; Tienda3D\\Datos_Demo::crear(); update_option( 'show_on_front', 'page' ); update_option( 'page_on_front', wc_get_page_id( 'shop' ) ); wp_delete_post( 2, true ); wp_delete_post( 1, true ); flush_rewrite_rules();"
+    }
+  ]
+}

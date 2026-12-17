@@ -1,0 +1,123 @@
+/*
+Theme Name:   Taller 3D
+Template:     storefront
+Description:  Tema hijo de Storefront para la tienda de piezas impresas en 3D: colores, portada del catálogo y pie de página.
+Version:      1.0.0
+Author:       Paulina Valenzuela
+License:      MIT
+Text Domain:  taller-3d
+*/
+
+:root {
+  --taller-tinta: #1f2a30;
+  --taller-acento: #1f5f6b;
+  --taller-acento-claro: #e3efef;
+  --taller-fondo: #faf9f6;
+}
+
+body {
+  background: var(--taller-fondo);
+  color: var(--taller-tinta);
+}
+
+.site-header {
+  background: #fff;
+  border-bottom: 1px solid #e6e4df;
+}
+
+.site-branding .site-title a,
+.main-navigation ul li a,
+.site-header-cart .cart-contents {
+  color: var(--taller-tinta);
+}
+
+.site-branding .site-title a {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+button,
+.button,
+button.alt,
+.button.alt,
+input[type="submit"],
+.added_to_cart,
+.wc-block-components-button:not(.is-link),
+.wc-block-cart__submit-button,
+.wc-block-components-checkout-place-order-button {
+  background-color: var(--taller-acento);
+  border-color: var(--taller-acento);
+  color: #fff;
+  border-radius: 8px;
+}
+
+button:hover,
+.button:hover,
+button.alt:hover,
+.button.alt:hover,
+input[type="submit"]:hover,
+.wc-block-components-button:not(.is-link):hover {
+  background-color: #174a53;
+  border-color: #174a53;
+  color: #fff;
+}
+
+a {
+  color: var(--taller-acento);
+}
+
+.woocommerce-store-notice,
+p.demo_store {
+  background-color: #c2633f;
+}
+
+/* Portada del catálogo. */
+.taller-portada {
+  background: var(--taller-acento-claro);
+  border-radius: 12px;
+  padding: 1.6em 1.8em;
+  margin-bottom: 2em;
+}
+
+.taller-portada h2 {
+  margin: 0 0 0.3em;
+  font-size: 1.6em;
+}
+
+.taller-portada p {
+  margin: 0;
+}
+
+.taller-pasos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.8em;
+  margin: 1em 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: paso;
+}
+
+.taller-pasos li {
+  background: #fff;
+  border-radius: 8px;
+  padding: 0.7em 0.9em;
+  font-size: 0.92em;
+  counter-increment: paso;
+}
+
+.taller-pasos li::before {
+  content: counter(paso) ". ";
+  font-weight: 700;
+  color: var(--taller-acento);
+}
+
+ul.products li.product .price {
+  color: var(--taller-tinta);
+  font-weight: 600;
+}
+
+.site-footer {
+  background: #fff;
+  border-top: 1px solid #e6e4df;
+}

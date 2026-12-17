@@ -1,0 +1,103 @@
+/* Visor 3D y opciones de la ficha. */
+/* El resumen de Storefront ocupa el 56,5 % de la ficha: el visor usa el resto. */
+.tienda3d-visor {
+  float: left;
+  width: 38%;
+  margin-right: 5%;
+  margin-bottom: 2em;
+}
+
+.tienda3d-visor model-viewer {
+  width: 100%;
+  aspect-ratio: 1;
+  height: auto;
+  background: radial-gradient(circle at 50% 40%, #fff, #ecebe6);
+  border-radius: 12px;
+  --poster-color: transparent;
+}
+
+.tienda3d-pista {
+  font-size: 0.85em;
+  color: #6b6b6b;
+  margin: 0.5em 0 0;
+}
+
+.tienda3d-opciones {
+  display: grid;
+  gap: 0.8em;
+  margin-bottom: 1.2em;
+}
+
+.tienda3d-opciones select {
+  display: block;
+  width: 100%;
+  margin-top: 0.3em;
+}
+
+.tienda3d-colores {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+}
+
+.tienda3d-colores legend {
+  font-weight: 600;
+  margin: 0 0 0.3em; /* Storefront le pone un margen izquierdo negativo. */
+  padding: 0;
+}
+
+.tienda3d-color {
+  position: relative;
+  cursor: pointer;
+}
+
+.tienda3d-color input {
+  position: absolute;
+  opacity: 0;
+}
+
+.tienda3d-color span:first-of-type {
+  display: block;
+  width: 2em;
+  height: 2em;
+  border-radius: 50%;
+  border: 2px solid #d4d4d4;
+}
+
+.tienda3d-color input:checked + span {
+  outline: 3px solid #1f5f6b;
+  outline-offset: 2px;
+}
+
+.tienda3d-color input:focus-visible + span {
+  outline: 3px dashed #1f5f6b;
+  outline-offset: 2px;
+}
+
+.tienda3d-cotizacion {
+  font-weight: 600;
+  margin: 0;
+  min-height: 1.5em;
+}
+
+/* Catálogo: el modelo gira en lugar de la foto. */
+model-viewer.tienda3d-miniatura {
+  width: 100%;
+  aspect-ratio: 1;
+  height: auto;
+  background: radial-gradient(circle at 50% 40%, #fff, #ecebe6);
+  border-radius: 10px;
+  margin-bottom: 1em;
+  pointer-events: none;
+}
+
+@media (max-width: 767px) {
+  .tienda3d-visor {
+    float: none;
+    width: 100%;
+    margin-right: 0;
+  }
+}

@@ -12,6 +12,10 @@ indent_size = 2
 [*.{py,java,cs,php}]
 indent_size = 4
 
+# WordPress usa tabulaciones en PHP (WordPress Coding Standards).
+[16-tienda-3d/**.php]
+indent_style = tab
+
 [*.md]
 trim_trailing_whitespace = false
 

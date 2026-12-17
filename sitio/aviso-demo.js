@@ -111,6 +111,15 @@ const GUIAS = {
       'Registra resultados hasta la final.',
       'Intenta un empate: no se permite.'],
   },
+  '16-tienda-3d/': {
+    problema: 'Un taller de impresión 3D quiere vender en línea, pero una foto no muestra bien la pieza y el precio cambia según el material.',
+    pasos: ['Un plugin propio usa los hooks de WooCommerce: cambia la foto por un visor 3D y agrega material y color a la ficha.',
+      'El precio se recalcula en el carro (recargo por material y descuento por cantidad) y el pedido guarda las opciones para el taller.',
+      'La ficha pide el precio a una ruta REST del plugin; aquí el cálculo está replicado en JavaScript.'],
+    probar: ['Pulsa "Abrir la tienda en WordPress": compra una pieza y mira el pedido en el panel.',
+      'Elige el florero en resina: el 60% de recargo se redondea a un precio terminado en 90.',
+      'Sube la cantidad a 3 y luego a 10: el descuento pasa de 5% a 10%.'],
+  },
   '15-liquidaciones-spring/': {
     problema: 'Calcular liquidaciones en planillas lleva a errores en topes, gratificación, salud e impuesto que se notan tarde.',
     pasos: ['La API en Spring Boot guarda a los trabajadores y calcula la liquidación con reglas chilenas y parámetros por período.',

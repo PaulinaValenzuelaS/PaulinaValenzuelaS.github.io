@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tienda 3D en WordPress · demo</title>
+  <link rel="stylesheet" href="../../sitio/demo.css?v=20261215c">
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+  <style>
+    .abrir { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; }
+    .boton-tienda { display: inline-block; background: #1f5f6b; color: #fff; font-weight: 700; text-decoration: none;
+      padding: 12px 20px; border-radius: 10px; }
+    .boton-tienda:hover, .boton-tienda:focus-visible { background: #174a53; }
+    .piezas { display: grid; gap: 8px; grid-template-columns: repeat(3, 1fr); margin-bottom: 12px; }
+    .pieza { border: 1px solid var(--border); border-radius: 10px; background: var(--surface-1); padding: 6px; cursor: pointer;
+      font: inherit; font-size: .82rem; text-align: center; color: var(--text-primary); }
+    .pieza[aria-pressed="true"] { outline: 2px solid #1f5f6b; outline-offset: 1px; }
+    model-viewer.visor { width: 100%; aspect-ratio: 1; height: auto; border-radius: 12px;
+      background: radial-gradient(circle at 50% 40%, #fff, #ecebe6); }
+    .campos-demo { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); align-items: end; }
+    .campos-demo label { display: grid; gap: 4px; min-width: 0; }
+    .campos-demo select, .campos-demo input { width: 100%; min-width: 0; box-sizing: border-box; }
+    .colores { display: flex; flex-wrap: wrap; gap: 8px; border: 0; padding: 0; margin: 12px 0 0; }
+    .colores legend { padding: 0; margin-bottom: 4px; }
+    .color { position: relative; }
+    .color input { position: absolute; opacity: 0; }
+    .color span { display: block; width: 30px; height: 30px; border-radius: 50%; border: 2px solid #d4d4d4; cursor: pointer; }
+    .color input:checked + span { outline: 3px solid #1f5f6b; outline-offset: 2px; }
+    .color input:focus-visible + span { outline: 3px dashed #1f5f6b; outline-offset: 2px; }
+    .total { font-size: 1.5rem; font-weight: 700; margin: 4px 0 0; }
+    pre.api { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .8rem; background: var(--surface-1);
+      border: 1px solid var(--border); border-radius: 8px; padding: 10px; margin: 8px 0 0; }
+    .hooks { margin: 8px 0 0; padding-left: 18px; }
+    .hooks li { margin-bottom: 6px; }
+    .hooks code { font-size: .82rem; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  </style>
+</head>
+<body>
+  <div class="demo-aviso">
+    <a href="../../index.html">← Portafolio</a>
+    <span>Demo: la tienda real corre en WordPress Playground, dentro de tu navegador (no hay servidor). Abajo, una vista previa rápida con el mismo cálculo de precios. Productos y pedidos son de ejemplo.</span>
+    <a href="../README.md" data-codigo="16-tienda-3d/">Ver código</a>
+  </div>
+  <main>
+    <h1>Tienda 3D en WordPress</h1>
+    <p class="bajada">Un taller de impresión 3D quiere vender en línea, pero una foto no muestra bien una pieza y el precio cambia
+      según el material. Esta tienda en WooCommerce muestra cada pieza en 3D, deja elegir material y color, y recalcula el
+      precio con un plugin propio en PHP.</p>
+
+    <section class="tarjeta" style="margin-bottom:16px">
+      <h2>La tienda completa</h2>
+      <div class="abrir">
+        <a class="boton-tienda" id="abrir-tienda" target="_blank" rel="noopener"
+          href="https://playground.wordpress.net/?blueprint-url=https://paulinavalenzuelas.github.io/16-tienda-3d/blueprint.json">
+          Abrir la tienda en WordPress ↗</a>
+        <p class="pista" style="margin:0;max-width:60ch">Instala WordPress, WooCommerce, el tema y el plugin en tu navegador; tarda cerca de un minuto
+          la primera vez. Entras como administradora: puedes comprar, ver el pedido en el panel y editar los productos.</p>
+      </div>
+    </section>
+
+    <div class="rejilla">
+      <section class="tarjeta">
+        <h2>Vista previa</h2>
+        <div class="piezas" id="piezas" role="group" aria-label="Piezas"></div>
+        <model-viewer class="visor" id="visor" camera-controls touch-action="pan-y" auto-rotate shadow-intensity="1" exposure="1.1"
+          alt="Modelo 3D de la pieza elegida"></model-viewer>
+        <p class="pista">Arrastra para girar y usa la rueda o dos dedos para acercarte.</p>
+      </section>
+
+      <section class="tarjeta" aria-live="polite">
+        <h2 id="nombre"></h2>
+        <p class="pista" id="descripcion"></p>
+        <form id="formulario" class="campos-demo">
+          <label>Material<select id="material"></select></label>
+          <label>Cantidad<input id="cantidad" type="number" min="1" max="50" value="1" required></label>
+        </form>
+        <fieldset class="colores" id="colores"><legend>Color</legend></fieldset>
+        <p class="error" id="error" role="alert"></p>
+        <p style="margin:14px 0 0" id="detalle"></p>
+        <p class="total" id="total"></p>
+        <p class="pista">Desde 3 unidades, 5% de descuento; desde 10, 10%. Un recargo se redondea a un precio terminado en 90.</p>
+        <h2 style="margin-top:18px">Así se pide a la API</h2>
+        <pre class="api" id="api"></pre>
+      </section>
+    </div>
+
+    <section class="tarjeta">
+      <h2>Cómo se engancha a WooCommerce</h2>
+      <p class="pista">El plugin no modifica WooCommerce: usa sus hooks (acciones y filtros).</p>
+      <ul class="hooks">
+        <li><code>woocommerce_before_single_product_summary</code>: cambia la galería de fotos por el visor 3D.</li>
+        <li><code>woocommerce_before_add_to_cart_button</code>: agrega material y color, con un nonce contra envíos falsos.</li>
+        <li><code>woocommerce_add_to_cart_validation</code>: rechaza opciones que no existen.</li>
+        <li><code>woocommerce_before_calculate_totals</code>: fija el precio de cada línea según material y cantidad.</li>
+        <li><code>woocommerce_checkout_create_order_line_item</code>: guarda material y color en el pedido, para el taller.</li>
+        <li><code>register_rest_route</code>: <code>GET /wp-json/tienda3d/v1/cotizar</code>, la ruta que usa la ficha.</li>
+      </ul>
+    </section>
+  </main>
+  <script src="../../sitio/datos.js?v=20261215c"></script>
+  <script src="../../sitio/aviso-demo.js?v=20261215c"></script>
+  <script src="precio.js?v=20261215c"></script>
+  <script>
+    // Mismas piezas que plugin/tienda-3d/includes/class-datos-demo.php.
+    const PIEZAS = [
+      { id: 11, nombre: 'Florero espiral', modelo: 'florero-espiral', precio: 14990, color: 'terracota',
+        descripcion: 'Florero hexagonal que gira 120° de la base al borde.' },
+      { id: 12, nombre: 'Macetero geométrico', modelo: 'macetero-geometrico', precio: 12990, color: 'salvia',
+        descripcion: 'Macetero octogonal de 15 cm para suculentas y cactus.' },
+      { id: 13, nombre: 'Lámpara luna', modelo: 'lampara-luna', precio: 24990, color: 'blanco',
+        descripcion: 'Esfera con cráteres sobre una base redonda.' },
+      { id: 14, nombre: 'Portalápices hexagonal', modelo: 'portalapices-hexagonal', precio: 6990, color: 'grafito',
+        descripcion: 'Portalápices de 11 cm de alto, con fondo reforzado.' },
+      { id: 15, nombre: 'Soporte de celular', modelo: 'soporte-celular', precio: 8990, color: 'azul',
+        descripcion: 'Soporte inclinado para videos y videollamadas.' },
+      { id: 16, nombre: 'Dado de 20 caras', modelo: 'dado-20-caras', precio: 3990, color: 'terracota',
+        descripcion: 'Dado D20 de 6 cm para juegos de rol.' },
+    ];
+    const $ = id => document.getElementById(id);
+    const clp = n => '$' + n.toLocaleString('es-CL');
+    let pieza = PIEZAS[0];
+
+    $('piezas').innerHTML = PIEZAS.map((p, i) =>
+      `<button type="button" class="pieza" data-i="${i}" aria-pressed="${i === 0}">${p.nombre}</button>`).join('');
+    $('material').innerHTML = Object.entries(Precio.MATERIALES).map(([clave, m]) =>
+      `<option value="${clave}">${m.nombre}${m.recargo ? ` (+${Math.round(m.recargo * 100)}%)` : ''}</option>`).join('');
+    $('colores').insertAdjacentHTML('beforeend', Object.entries(Precio.COLORES).map(([clave, c]) =>
+      `<label class="color" title="${c.nombre}"><input type="radio" name="color" value="${clave}">`
+      + `<span style="background:${c.hex}"></span><span class="sr">${c.nombre}</span></label>`).join(''));
+
+    /** Pinta el modelo con el color elegido; la resina queda más brillante. */
+    function pintar() {
+      if (!$('visor').model) return;
+      const color = document.querySelector('input[name="color"]:checked').value;
+      for (const m of $('visor').model.materials) {
+        m.pbrMetallicRoughness.setBaseColorFactor(Precio.COLORES[color].hex);
+        m.pbrMetallicRoughness.setRoughnessFactor($('material').value === 'resina' ? 0.25 : 0.55);
+      }
+    }
+
+    function cotizar() {
+      $('error').textContent = '';
+      if (!$('cantidad').checkValidity()) {
+        $('error').textContent = 'La cantidad debe estar entre 1 y 50.';
+        return;
+      }
+      const material = $('material').value;
+      const c = Precio.cotizar(pieza.precio, material, Number($('cantidad').value));
+      const descuento = c.descuento ? ` con ${Math.round(c.descuento * 100)}% de descuento` : '';
+      $('detalle').textContent = `${c.cantidad} × ${clp(c.unitario_final)} en ${Precio.MATERIALES[material].nombre}${descuento}`
+        + (c.unitario !== pieza.precio ? ` (base ${clp(pieza.precio)} en PLA)` : '');
+      $('total').textContent = clp(c.total);
+      $('api').textContent = `GET /wp-json/tienda3d/v1/cotizar?producto=${pieza.id}&material=${material}&cantidad=${c.cantidad}\n\n→ 200 OK\n`
+        + JSON.stringify({ producto: pieza.nombre, material: Precio.MATERIALES[material].nombre, ...c,
+          total_formato: clp(c.total) }, null, 2);
+    }
+
+    function elegir(i) {
+      pieza = PIEZAS[i];
+      document.querySelectorAll('.pieza').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.i === String(i))));
+      $('nombre').textContent = pieza.nombre;
+      $('descripcion').textContent = pieza.descripcion;
+      document.querySelector(`input[name="color"][value="${pieza.color}"]`).checked = true;
+      $('visor').src = `../plugin/tienda-3d/modelos/${pieza.modelo}.glb`;
+      cotizar();
+    }
+
+    $('piezas').addEventListener('click', e => {
+      const boton = e.target.closest('.pieza');
+      if (boton) elegir(Number(boton.dataset.i));
+    });
+    $('formulario').addEventListener('input', () => { pintar(); cotizar(); });
+    $('formulario').addEventListener('submit', e => e.preventDefault());
+    $('colores').addEventListener('change', pintar);
+    $('visor').addEventListener('load', pintar);
+    elegir(0);
+  </script>
+</body>
+</html>
