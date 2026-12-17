@@ -85,6 +85,8 @@ window.CV = {
         'Reportes gerenciales 40% más precisos con Power BI.',
         'Procesamiento de extractos bancarios 60% más rápido con Python.',
         'Aplicaciones web en Laravel e implementación de Dynamics AX en el grupo Ecomac.',
+        'Facturación electrónica (DTE) emitida directo desde Dynamics AX, en reemplazo de la integración con Softnet.',
+        'Integración de remuneraciones Buk – Dynamics AX: asientos contables por empresa.',
       ],
       habilidades: ['Power BI', 'Python', 'SQL', 'ERP (SAP, Dynamics)', 'PHP', 'Laravel', 'APIs REST'],
     },
@@ -92,10 +94,12 @@ window.CV = {
       cargo: 'Jefa de Proyectos TI', empresa: 'Constructora Ecomac', lugar: 'La Serena',
       inicio: '2013-03', fin: '2017-03',
       logros: [
-        'Modelos de datos en QlikView para la toma de decisiones.',
+        'Modelos de datos y tableros en QlikView para la toma de decisiones.',
+        'Integración del ERP Flexline con Softnet para emitir facturas electrónicas (DTE).',
         'Mejoras del sistema con Genexus y SQL Server.',
+        'Proyecto independiente (2015): tienda en línea en WordPress y WooCommerce para un cliente.',
       ],
-      habilidades: ['QlikView', 'Power BI', 'SQL'],
+      habilidades: ['QlikView', 'Power BI', 'SQL', 'WordPress / WooCommerce'],
     },
     {
       cargo: 'Encargada de TI', empresa: 'Ceduc UCN', lugar: 'Coquimbo',
