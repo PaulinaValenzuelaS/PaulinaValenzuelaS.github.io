@@ -197,7 +197,7 @@ window.CV = {
       detalle: ["Problema: digitar boletas y facturas a mano es lento y los errores (RUT, montos, IVA) se descubren tarde.",
         "Solución: OCR en el navegador que extrae los datos, valida el RUT, las sumas y el IVA, y deja corregir antes de guardar y exportar a Excel.",
         "Demo: lee una boleta de ejemplo o una foto tuya; nada sale de tu equipo."],
-      habilidades: ['JavaScript', 'ETL', 'Reportería'] },
+      habilidades: ['JavaScript'] },
     { titulo: 'API de mesa de ayuda', ruta: '02-api-tickets/', tecnologia: 'Node.js + SQLite', demo: '02-api-tickets/demo/index.html',
       texto: 'API REST en Node.js con transiciones de estado, filtros y métricas.',
       detalle: ["Problema: los tickets cambian de estado sin control (se cierran sin atenderse) y no hay métricas confiables.",
