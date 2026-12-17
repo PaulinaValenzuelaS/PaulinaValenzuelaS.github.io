@@ -69,6 +69,14 @@ window.CV = {
       habilidades: ['JavaScript', 'React', 'Python', 'SQL', 'PHP', 'Laravel', 'APIs REST'],
     },
     {
+      cargo: 'Desarrolladora web independiente', empresa: 'Proyecto para un cliente', lugar: 'Chile',
+      inicio: '2024-10', fin: '2024-12',
+      logros: [
+        'Tienda en línea en WordPress y WooCommerce: instalación, tema, catálogo de productos y configuración completa.',
+      ],
+      habilidades: ['WordPress / WooCommerce', 'PHP'],
+    },
+    {
       cargo: 'Analista Senior de Procesos de Información Financiera', empresa: 'Banco Falabella', lugar: 'Chile (remoto)',
       inicio: '2022-08', fin: '2024-03',
       logros: [
@@ -97,9 +105,8 @@ window.CV = {
         'Modelos de datos y tableros en QlikView para la toma de decisiones.',
         'Integración del ERP Flexline con Softnet para emitir facturas electrónicas (DTE).',
         'Mejoras del sistema con Genexus y SQL Server.',
-        'Proyecto independiente (2015): tienda en línea en WordPress y WooCommerce para un cliente.',
       ],
-      habilidades: ['QlikView', 'Power BI', 'SQL', 'WordPress / WooCommerce'],
+      habilidades: ['QlikView', 'Power BI', 'SQL'],
     },
     {
       cargo: 'Encargada de TI', empresa: 'Ceduc UCN', lugar: 'Coquimbo',
