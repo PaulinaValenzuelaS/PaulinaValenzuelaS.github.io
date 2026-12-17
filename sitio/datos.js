@@ -2,7 +2,7 @@
 window.CV = {
   nombre: 'Paulina Valenzuela Silva',
   cargo: 'Analista de Datos · Desarrolladora Full Stack',
-  resumen: 'Ingeniera en Computación con más de 10 años en análisis de datos, desarrollo de software y gestión de proyectos TI. ' +
+  resumen: 'Ingeniera en Computación con más de 12 años en análisis de datos, desarrollo de software y gestión de proyectos TI. ' +
     'Diseño dashboards en Power BI, procesos ETL y automatizaciones con Python, SQL y VBA, y desarrollo aplicaciones web con Vue, React y Laravel. ' +
     'Experiencia en banca, minería y salud ocupacional, incluidos servicios para Codelco. Cofundadora de Novaion SpA.',
   ubicacion: 'Chile · disponible para cambio de residencia',

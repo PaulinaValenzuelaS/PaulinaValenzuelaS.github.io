@@ -37,6 +37,18 @@ function duracion(cargo) {
     .filter(Boolean).join(' y ');
 }
 
+// Años trabajados: suma los meses de cada cargo sin contar dos veces los cargos simultáneos
+// ni las pausas entre un trabajo y otro.
+function aniosTrabajados(cargos) {
+  const meses = new Set();
+  for (const c of cargos) {
+    const desde = Math.round(aAnio(c.inicio) * 12);
+    const hasta = Math.round(aAnio(c.fin) * 12);
+    for (let m = desde; m <= hasta; m++) meses.add(m);
+  }
+  return Math.floor(meses.size / 12);
+}
+
 function mostrarTooltip(evento, html) {
   tooltip.innerHTML = html;
   tooltip.hidden = false;
@@ -58,10 +70,9 @@ function renderCabecera() {
   $('enlace-github').href = CV.enlaces.github;
   $('enlace-correo').href = `mailto:${CV.enlaces.correo}`;
 
-  const desde = Math.min(...CV.experiencia.map(c => aAnio(c.inicio)));
   const horas = CV.formacion.reduce((s, f) => s + (f.horas ?? 0), 0);
   const kpis = [
-    ['Años en TI', Math.floor(aAnio(null) - desde)],
+    ['Años de experiencia', aniosTrabajados(CV.experiencia)],
     ['Cargos', CV.experiencia.length],
     ['Sectores', CV.sectores.length],
     ['Horas de formación', entero.format(horas)],
