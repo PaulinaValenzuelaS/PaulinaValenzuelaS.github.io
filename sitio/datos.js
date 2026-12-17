@@ -104,7 +104,7 @@ window.CV = {
         'Informes 40% más rápidos con Reporting Services.',
         'Aplicaciones web internas.',
       ],
-      habilidades: ['Reportería', 'SQL', 'PHP', 'Laravel'],
+      habilidades: ['Reportería', 'SQL', 'PHP'],
     },
   ],
 
